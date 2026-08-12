@@ -4,11 +4,17 @@ package com.pradeepmali591.PayBridge.merchant.entity;
 import com.pradeepmali591.PayBridge.common.enums.BusinessType;
 import com.pradeepmali591.PayBridge.common.enums.MerchantStatus;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "merchant")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Merchant {
 
     @Id

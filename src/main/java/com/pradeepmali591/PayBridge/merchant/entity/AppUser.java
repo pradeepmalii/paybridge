@@ -2,12 +2,18 @@ package com.pradeepmali591.PayBridge.merchant.entity;
 
 import com.pradeepmali591.PayBridge.common.enums.UserRole;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.Date;
 import java.util.UUID;
 
 @Entity
 @Table(name = "app_user")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AppUser {
 
     @Id
