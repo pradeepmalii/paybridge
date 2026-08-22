@@ -2,6 +2,7 @@ package com.pradeepmali591.PayBridge.merchant.service.impl;
 
 import com.pradeepmali591.PayBridge.common.enums.MerchantStatus;
 import com.pradeepmali591.PayBridge.common.enums.UserRole;
+import com.pradeepmali591.PayBridge.common.exception.DuplicateResourceException;
 import com.pradeepmali591.PayBridge.merchant.dto.request.MerchantSignupRequest;
 import com.pradeepmali591.PayBridge.merchant.dto.response.MerchantResponse;
 import com.pradeepmali591.PayBridge.merchant.entity.AppUser;
@@ -26,7 +27,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public MerchantResponse signup(MerchantSignupRequest request) {
         if(merchantRepository.existsByEmail(request.email())) {
-            throw new RuntimeException("Merchant with email already exists: "+request.email());
+            throw new DuplicateResourceException("DUPLICATE_MERCHANT_EMAIL", "Merchant with email already exists: "+request.email());
         }
 
         Merchant merchant = Merchant.builder()
