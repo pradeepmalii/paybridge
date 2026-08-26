@@ -10,6 +10,7 @@ import com.pradeepmali591.PayBridge.merchant.entity.Merchant;
 import com.pradeepmali591.PayBridge.merchant.repository.ApiKeyRepository;
 import com.pradeepmali591.PayBridge.merchant.repository.MerchantRepository;
 import com.pradeepmali591.PayBridge.merchant.service.ApiKeyService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
     private final ApiKeyRepository apiKeyRepository;
 
     @Override
+    @Transactional
     public ApiKeyCreateResponse create(UUID merchantId, CreateApiKeyRequest request) {
         Merchant merchant = merchantRepository.findById(merchantId)
                 .orElseThrow(() -> new ResourceNotFoundException("merchant", merchantId));
@@ -62,6 +64,19 @@ public class ApiKeyServiceImpl implements ApiKeyService {
                         apiKey.getEnabled(),
                         apiKey.getLastUsedAt(), null))
         .toList();
+    }
+
+
+    @Override
+    @Transactional
+    public void revoke(UUID merchantId, UUID keyId) {
+        ApiKey apiKey = apiKeyRepository.findById(keyId)
+                .filter(k -> k.getMerchant().getId().equals(merchantId))
+                .orElseThrow(() -> new ResourceNotFoundException("ApiKey", keyId));
+
+        apiKey.setEnabled(false);
+        apiKeyRepository.save(apiKey);
+
     }
 
 

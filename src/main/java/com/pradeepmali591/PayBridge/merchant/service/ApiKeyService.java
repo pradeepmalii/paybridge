@@ -18,6 +18,8 @@ public interface ApiKeyService {
             UUID merchantId
     );
 
+    void revoke(UUID merchantId, UUID keyId);
+
 
 
 }

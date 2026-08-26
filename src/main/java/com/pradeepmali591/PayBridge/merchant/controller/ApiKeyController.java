@@ -33,5 +33,13 @@ public class ApiKeyController {
         return ResponseEntity.ok(apiKeyService.listByMerchant(merchantId));
     }
 
+    @DeleteMapping("/{keyId}")
+    public ResponseEntity<Void> revokeApi(@PathVariable UUID merchantId, @PathVariable UUID keyId){
+        apiKeyService.revoke(merchantId, keyId);
+        return ResponseEntity.noContent().build();
+    }
+
+
+
 
 }
