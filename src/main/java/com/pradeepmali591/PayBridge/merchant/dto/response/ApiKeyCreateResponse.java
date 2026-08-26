@@ -7,7 +7,7 @@ import java.util.UUID;
 public record ApiKeyCreateResponse(
         UUID id,
         String keyId,
-        String keyScore,
+        String keySecret,
         Environment environment
 ) {
 }
