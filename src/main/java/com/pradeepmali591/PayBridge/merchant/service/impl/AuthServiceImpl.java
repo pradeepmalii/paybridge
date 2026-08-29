@@ -10,10 +10,10 @@ import com.pradeepmali591.PayBridge.merchant.entity.Merchant;
 import com.pradeepmali591.PayBridge.merchant.repository.AppUserRepository;
 import com.pradeepmali591.PayBridge.merchant.repository.MerchantRepository;
 import com.pradeepmali591.PayBridge.merchant.service.AuthService;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
