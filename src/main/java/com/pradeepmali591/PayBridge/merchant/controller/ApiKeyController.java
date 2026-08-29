@@ -29,7 +29,7 @@ public class ApiKeyController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ApiKeyResponse>> listByMerchant(@PathVariable UUID merchantId){
+    public ResponseEntity<List<ApiKeyResponse>> listByMerchant(@PathVariable UUID merchantId) {
         return ResponseEntity.ok(apiKeyService.listByMerchant(merchantId));
     }
 
@@ -37,6 +37,12 @@ public class ApiKeyController {
     public ResponseEntity<Void> revokeApi(@PathVariable UUID merchantId, @PathVariable UUID keyId){
         apiKeyService.revoke(merchantId, keyId);
         return ResponseEntity.noContent().build();
+    }
+
+
+    @PostMapping("/{keyId}/rotate")
+    public ResponseEntity<ApiKeyCreateResponse> rotateKey(@PathVariable UUID merchantId, @PathVariable UUID keyId){
+        return ResponseEntity.ok(apiKeyService.rotate(merchantId, keyId));
     }
 
 

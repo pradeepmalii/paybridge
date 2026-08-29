@@ -18,7 +18,16 @@ public interface ApiKeyService {
             UUID merchantId
     );
 
-    void revoke(UUID merchantId, UUID keyId);
+    void revoke(
+            UUID merchantId,
+            UUID keyId);
+
+    ApiKeyCreateResponse rotate(
+            UUID merchantId,
+            UUID keyId
+    );
+
+
 
 
 
