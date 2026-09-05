@@ -3,6 +3,7 @@ package com.pradeepmali591.PayBridge.payment.entity;
 import com.pradeepmali591.PayBridge.common.entity.Money;
 import com.pradeepmali591.PayBridge.common.enums.OrderStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -12,6 +13,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "order_record")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class OrderRecord {
 
     @Id
@@ -25,15 +31,19 @@ public class OrderRecord {
     @Embedded
     private Money amount;
 
+    @Column(length = 100)
+    private String receipt;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "order_status", nullable = false, length = 20)
     private OrderStatus orderStatus = OrderStatus.CREATED;
 
     @Column(nullable = false)
-    private Integer attempts;
+    @Builder.Default
+    private Integer attempts = 0;
 
     @JdbcTypeCode((SqlTypes.JSON))
-    @Column(columnDefinition = "json")
+    @Column(columnDefinition = "jsonb")
     private Map<String, Object> notes;
 
     @Column(nullable = false)

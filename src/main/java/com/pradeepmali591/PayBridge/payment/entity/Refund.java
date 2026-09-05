@@ -3,6 +3,7 @@ package com.pradeepmali591.PayBridge.payment.entity;
 import com.pradeepmali591.PayBridge.common.entity.Money;
 import com.pradeepmali591.PayBridge.common.enums.RefundStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -12,6 +13,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "refund")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Refund {
 
     @Id
